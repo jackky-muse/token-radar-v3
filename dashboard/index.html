@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar · 无币协议发币雷达</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Token Radar <span>无币协议发币雷达</span></h1>
+    <p id="subtitle">正在加载数据……</p>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="board">排行榜</button>
+  <button class="tab" data-tab="live">已发币对照</button>
+  <button class="tab" data-tab="model">模型与验证</button>
+</nav>
+
+<main>
+<section id="tab-board">
+  <div class="controls">
+    <input id="q" type="search" placeholder="搜索协议名、分类或链……">
+    <select id="cat"><option value="">全部分类</option></select>
+    <select id="floor">
+      <option value="0">TVL 不限</option>
+      <option value="50000000">TVL ≥ 5000 万美元</option>
+      <option value="100000000">TVL ≥ 1 亿美元</option>
+      <option value="500000000">TVL ≥ 5 亿美元</option>
+    </select>
+    <label class="check"><input id="watchOnly" type="checkbox"> 只看观察名单</label>
+    <button id="exportBtn" type="button">导出 board.json（全部行）</button>
+  </div>
+
+  <div class="sandbox">
+    <b>模型沙盒</b><span>拖动滑块，实时重新排名（默认 1.00 为原模型）：</span>
+    <label>规模权重 <input id="wSize" type="range" min="0" max="2" step="0.05" value="1"><span id="wSizeV">1.00</span></label>
+    <label>增长权重 <input id="wGrowth" type="range" min="0" max="2" step="0.05" value="1"><span id="wGrowthV">1.00</span></label>
+    <label>成熟度权重 <input id="wMat" type="range" min="0" max="2" step="0.05" value="1"><span id="wMatV">1.00</span></label>
+    <button id="resetBtn" type="button">恢复默认</button>
+    <span id="sandboxNote"></span>
+  </div>
+
+  <p class="hint" id="rowCount"></p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th data-sort="rank">#</th>
+      <th data-sort="name">协议</th>
+      <th data-sort="category">分类</th>
+      <th data-sort="chains">链</th>
+      <th data-sort="tvl_usd">TVL</th>
+      <th data-sort="change_7d">7 日变化</th>
+      <th data-sort="implied_value_usd">隐含价值</th>
+      <th data-sort="readiness_score">发币准备度</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+  <p class="hint">点击一行查看详情：价值拆解、发币准备度、每步带成本的参与计划与风险提示。</p>
+</section>
+
+<section id="tab-live" hidden>
+  <p class="hint">以下协议已经发币，表格里是市场自己的数字（市值），不参与排名，仅作对照：一个已发币的同类协议值多少钱，可以帮你判断没发币的同类大概值多少。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>协议</th><th>分类</th><th>TVL</th><th>市值</th><th>7 日变化</th></tr></thead>
+    <tbody id="liveRows"></tbody>
+  </table></div>
+</section>
+
+<section id="tab-model" hidden>
+  <h2>排名模型（本看板自定，非官方数字）</h2>
+  <p id="modelText"></p>
+  <h2>发币准备度（0–100 分）</h2>
+  <p>30% 成熟度 ＋ 30% 增长 ＋ 25% TVL（对数） ＋ 15% 链多样性。分数高，代表协议更“ ready ”，不代表一定发币。</p>
+  <h2>模型验证：排名稳不稳？</h2>
+  <p id="validMethod"></p>
+  <div id="validTables"></div>
+  <p id="validVerdict" class="verdict"></p>
+  <h2>筛选（先排除再排名）</h2>
+  <p>观察名单只收 TVL ≥ 5000 万美元、没有代币、不是包装/质押/跨链产品的协议；榜单还会收录观察名单之下、TVL ≥ 500 万美元的无币协议。已发币、交易所、带版本号的池子不在榜上。</p>
+</section>
+</main>
+
+<footer>
+  <p>数据：DefiLlama 协议快照（2026-11-14 冻结，竞赛密封数据）。隐含价值是模型估计，不是官方估值，更不是投资建议。参与任何协议都有风险，发币不保证，领币只认协议官方公布的链接，任何收费领币都是骗局。</p>
+</footer>
+
+<div id="modal" hidden>
+  <div class="modal-card">
+    <button id="modalClose" type="button">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
