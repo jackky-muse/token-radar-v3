@@ -17,7 +17,7 @@
 // runs twice write the same output.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MODEL, boardIssue, buildRadar, dataScript, parseSnapshot } from './lib/model.ts';
 import { validateModel } from './lib/validate.ts';
@@ -59,9 +59,10 @@ mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'board.json'), `${JSON.stringify({ rows: board })}\n`);
 writeFileSync(join(out, 'data.js'), dataScript(radar));
 
-/** Copy one directory's regular files into `to`, skipping names that start with a dot. */
+/** Copy one directory's regular files into `to`, skipping names that start with a dot; a no-op when `from` is `to` (running in place at the repo root). */
 function copyFiles(from: string, to: string): string[] {
   if (!existsSync(from)) return [];
+  if (resolve(from) === resolve(to)) return readdirSync(from).filter((n) => !n.startsWith('.') && statSync(join(from, n)).isFile());
   mkdirSync(to, { recursive: true });
   const copied: string[] = [];
   for (const name of readdirSync(from)) {
