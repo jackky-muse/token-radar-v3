@@ -1,8 +1,20 @@
-# Token Radar v3 — Build the best token launch radar
+# token-radar-v3
 
-Entry for make.fun `token-radar-01` ($1,325 pool, $1,000 first place).
-A ranked board of pre-token DeFi protocols, each with an implied launch value
-and a costed farm plan, rendered as a static dashboard with no network.
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/jackky-muse/token-radar-v3/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/jackky-muse/token-radar-v3/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
+A ranked board of pre-token DeFi protocols, each with an implied launch value and a costed farm plan, rendered as a static dashboard with no network.
+
+## Run it
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
+```
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=83pwbgrr&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards</sub>
 
 ## What it does
 
